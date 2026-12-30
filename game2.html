@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game 2 - Space Flappy</title>
+  <link rel="stylesheet" href="style7.css">
+  <link rel="icon" type="image/jpeg" href="Wanderer _0.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Background Shapes -->
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+  <div class="bg-shape shape-3"></div>
+
+  <!-- Live Date & Time Pill -->
+  <div id="datetime"></div>
+
+  <!-- Frosted Glass Navigation Bar -->
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li><a href="index2.html">Home</a></li>
+      <li><a href="index.html">Back</a></li>
+      <li><a href="index3.html">About Me</a></li>
+
+      <!-- Games Dropdown (does NOT open a page when clicked) -->
+      <li class="dropdown">
+        <button type="button" class="dropbtn">Games ▾</button>
+        <ul class="dropdown-menu">
+          <li><a href="index4.html">Game 1: Tangkap Buah</a></li>
+          <li><a href="game2.html">Game 2: Space Flappy</a></li>
+          <li><a href="index4.html#game3">Game 3</a></li>
+        </ul>
+      </li>
+
+      <!-- Labwork Dropdown (does NOT open a page when clicked) -->
+      <li class="dropdown">
+        <button type="button" class="dropbtn">Labwork ▾</button>
+        <ul class="dropdown-menu">
+          <li><a href="index5.html">Lab 1</a></li>
+          <li><a href="index5.html#lab2">Lab 2</a></li>
+          <li><a href="index5.html#lab3">Lab 3</a></li>
+        </ul>
+      </li>
+
+      <li><a href="index6.html">Contact</a></li>
+      <li><a href="index7.html">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Glass Card Wrapping the Game (Same Layout as Game 1) -->
+  <main class="card game-card">
+    <div class="game-header">
+      <div class="avatar-ring">
+        <img src="PLAVE.jpg" alt="Profile picture">
+      </div>
+      <div class="game-title-wrap">
+        <span class="badge">Game 2</span>
+        <h1>SPACE FLAPPY</h1>
+      </div>
+    </div>
+
+    <div id="game-shell">
+      <canvas id="game" width="900" height="600"></canvas>
+
+      <section id="hud" class="hud hidden">
+        <div class="hud-pill">POLES <b id="score">0</b></div>
+        <div class="hud-pill">🪙 <b id="run-coins">0</b></div>
+        <div class="hud-pill">💎 <b id="run-crystals">0</b></div>
+        <button id="pause-menu" class="small-btn" type="button">MENU</button>
+        <p>SPACE / CLICK / TAP = FLAP</p>
+      </section>
+
+      <section id="main-menu" class="screen">
+        <div class="panel">
+          <p class="eyebrow">A COSMIC ARCADE GAME</p>
+          <h2>SPACE FLAPPY</h2>
+          <p class="subtitle">Fly through the cosmic gates. Collect crystals!</p>
+          <div class="wallet">🪙 <b id="menu-coins">0</b> COINS</div>
+          <div class="preview"><img id="menu-bird" src="assets/skull.png" alt="Selected skin"></div>
+          <p id="selected-name" class="selected-name">SKULL SKIN</p>
+          <button id="play-btn" class="primary" type="button">PLAY</button>
+          <button id="shop-btn" class="secondary" type="button">SKIN SHOP</button>
+          <p class="hint">SPACE / CLICK / TAP TO FLY</p>
+        </div>
+      </section>
+
+      <section id="shop-screen" class="screen hidden">
+        <div class="panel shop-panel">
+          <p class="eyebrow">CUSTOMISE YOUR FLIGHT</p>
+          <h2>SKIN SHOP</h2>
+          <div class="wallet">🪙 <b id="shop-coins">0</b> COINS</div>
+          <div id="skin-list" class="skin-list"></div>
+          <button id="back-btn" class="secondary" type="button">BACK TO MENU</button>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen hidden">
+        <div class="panel result-panel">
+          <p class="eyebrow">FLIGHT COMPLETE</p>
+          <h2>MISSION SUMMARY</h2>
+          <div class="result-bird"><img id="result-bird" src="assets.png" alt="Your bird"></div>
+          <div class="stats">
+            <div><span>DISTANCE</span><b id="distance">0 m</b></div>
+            <div><span>POLES PASSED</span><b id="final-score">0</b></div>
+            <div><span>COINS EARNED</span><b id="final-coins">0</b></div>
+            <div><span>CRYSTALS</span><b id="final-crystals">0</b></div>
+          </div>
+          <p id="result-message" class="subtitle">Great flight!</p>
+          <button id="again-btn" class="primary" type="button">FLY AGAIN</button>
+          <button id="result-menu-btn" class="secondary" type="button">MAIN MENU</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const datetimeEl = document.getElementById("datetime");
+
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      const now = new Date();
+      datetimeEl.textContent = now.toLocaleString(undefined, {
+        dateStyle: "medium",
+        timeStyle: "medium"
+      });
+    }
+
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+  </script>
+
+  <!-- Your Game Script -->
+  <script src="script1.js"></script>
+</body>
+</html>

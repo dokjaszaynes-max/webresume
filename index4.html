@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game 1 - Tangkap Buah</title>
+  <link rel="stylesheet" href="style3.css">
+  <link rel="icon" type="image/jpeg" href="Wanderer _0.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+  <div class="bg-shape shape-3"></div>
+
+  <div id="datetime"></div>
+
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li><a href="index2.html">Home</a></li>
+      <li><a href="index.html">Back</a></li>
+      <li><a href="index3.html">About Me</a></li>
+
+      <li class="dropdown">
+        <a href="index4.html" class="dropbtn">Games ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="index4.html">Game 1: Tangkap Buah</a></li>
+          <li><a href="game2.html#game2">Game 2: Space Flappy</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="index5.html" class="dropbtn">Labwork ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="index5.html#lab1">Lab 1</a></li>
+        </ul>
+      </li>
+
+      <li><a href="index6.html">Contact</a></li>
+      <li><a href="index7.html">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Glass Card Wrapping the Game -->
+  <main class="card game-card">
+    <div class="game-header">
+      <div class="avatar-ring">
+        <img src="PLAVE.jpg" alt="Profile picture">
+      </div>
+      <div class="game-title-wrap">
+        <span class="badge">Game 1</span>
+        <h1>Tangkap Buah</h1>
+      </div>
+    </div>
+
+    <div class="game">
+      <header class="top-bar">
+        <div class="stat-pill">Skor <strong id="score">0</strong></div>
+        <div class="stat-pill">Tahap <strong id="level">1</strong></div>
+        <div class="stat-pill">Terbaik <strong id="best">0</strong></div>
+        <div id="lives" class="lives" role="img" aria-label="3 nyawa"></div>
+      </header>
+
+      <div class="stage">
+        <canvas id="canvas" width="800" height="500"></canvas>
+
+        <section id="panel" class="panel">
+          <h2 id="panel-title">Sedia?</h2>
+          <p id="panel-text">Tangkap buah, elakkan bom. Terlepas buah atau kena bom, hilang satu nyawa.</p>
+          <button id="start-btn" type="button">Mula main</button>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    const datetimeEl = document.getElementById("datetime");
+
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      const now = new Date();
+      datetimeEl.textContent = now.toLocaleString(undefined, {
+        dateStyle: "medium",
+        timeStyle: "medium"
+      });
+    }
+
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+  </script>
+
+  <!-- Your Game Script -->
+  <script src="script2.js"></script>
+</body>
+</html>

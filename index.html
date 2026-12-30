@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume</title>
+  <link rel="stylesheet" href="style1.css">
+  <link rel="icon" type="image/jpeg" href="Wanderer _0.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+  <div class="bg-shape shape-3"></div>
+
+  <div id="datetime"></div>
+
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li><a href="index2.html">Home</a></li>
+      <li><a href="index3.html">About Me</a></li>
+
+      <li class="dropdown">
+        <a href="index4.html" class="dropbtn">Games ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="index4.html">Game 1: Tangkap Buah</a></li>
+		  <li><a href="game2.html#game2">Game 2: Space Flappy</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="index5.html" class="dropbtn">Labwork ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="index5.html#lab1">Lab 1</a></li>
+        </ul>
+      </li>
+
+      <li><a href="index6.html">Contact</a></li>
+      <li><a href="index7.html">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <main class="card">
+    <div class="avatar-ring">
+      <img src="Wanderer _0.jpg" alt="Profile picture">
+    </div>
+
+    <h1>Puteri Nur Farissya</h1>
+    <p class="subtitle">
+      Hi, my name is Puteri Nur Farissya. To know more about me, press About Me!
+    </p>
+
+    <a href="index3.html" class="testbtn">✨ About Me</a>
+  </main>
+
+  <script>
+    const datetimeEl = document.getElementById("datetime");
+
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      const now = new Date();
+      datetimeEl.textContent = now.toLocaleString(undefined, {
+        dateStyle: "medium",
+        timeStyle: "medium"
+      });
+    }
+
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume</title>
+  <link rel="stylesheet" href="style2.css">
+  <link rel="icon" type="image/jpeg" href="Wanderer _0.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Background Shapes -->
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+  <div class="bg-shape shape-3"></div>
+
+  <!-- Live Date & Time Pill -->
+  <div id="datetime"></div>
+
+  <!-- Frosted Glass Navigation Bar -->
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li><a href="index2.html">Home</a></li>
+      <li><a href="index.html">Back</a></li>
+      <li><a href="index3.html">About Me</a></li>
+
+      <!-- Games Dropdown (still links to index4.html) -->
+      <li class="dropdown">
+        <a href="index4.html" class="dropbtn">Games ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="index4.html">Game 1: Tangkap Buah</a></li>
+          <li><a href="game2.html#game2">Game 2: Space Flappy</a></li>
+        </ul>
+      </li>
+
+      <!-- Labwork Dropdown (still links to index5.html) -->
+      <li class="dropdown">
+        <a href="index5.html" class="dropbtn">Labwork ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="index5.html#lab1">Lab 1</a></li>
+        </ul>
+      </li>
+
+      <li><a href="index6.html">Contact</a></li>
+      <li><a href="index7.html">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Glass Card -->
+  <main class="card">
+    <div class="avatar-ring">
+      <img src="PLAVE.jpg" alt="Profile picture">
+    </div>
+
+    <table class="resume-table">
+      <thead>
+        <tr>
+          <th colspan="2">My Resume</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Full Name</td>
+          <td>Puteri Nur Farissya Binti Mohd Nuryatim</td>
+        </tr>
+        <tr>
+          <td>Age</td>
+          <td>18 years old</td>
+        </tr>
+        <tr>
+          <td>Education</td>
+          <td>Politeknik Metro Kuala Lumpur</td>
+        </tr>
+        <tr>
+          <td>Contact</td>
+          <td>01157653193</td>
+        </tr>
+        <tr>
+          <td>Email</td>
+          <td>farissyayjzy@gmail.com</td>
+        </tr>
+        <tr>
+          <td>Hobby</td>
+          <td>Listening to music and reading</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <script>
+    const datetimeEl = document.getElementById("datetime");
+
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      const now = new Date();
+      datetimeEl.textContent = now.toLocaleString(undefined, {
+        dateStyle: "medium",
+        timeStyle: "medium"
+      });
+    }
+
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+  </script>
+</body>
+</html>

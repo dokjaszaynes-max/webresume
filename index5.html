@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Labwork - Lab 1</title>
+  <link rel="stylesheet" href="style4.css">
+  <link rel="icon" type="image/jpeg" href="Wanderer _0.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Background Shapes -->
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+  <div class="bg-shape shape-3"></div>
+
+  <!-- Live Date & Time Pill -->
+  <div id="datetime"></div>
+
+  <!-- Frosted Glass Navigation Bar -->
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li><a href="index2.html">Home</a></li>
+      <li><a href="index.html">Back</a></li>
+      <li><a href="index3.html">About Me</a></li>
+
+      <!-- Games Dropdown (still links to index4.html) -->
+      <li class="dropdown">
+        <a href="index4.html" class="dropbtn">Games ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="index4.html">Game 1: Tangkap Buah</a></li>
+          <li><a href="game2.html#game2">Game 2: Space Flappy</a></li>
+        </ul>
+      </li>
+
+      <!-- Labwork Dropdown (still links to index5.html) -->
+      <li class="dropdown">
+        <a href="index5.html" class="dropbtn">Labwork ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="index5.html">Lab 1</a></li>
+        </ul>
+      </li>
+
+      <li><a href="index6.html">Contact</a></li>
+      <li><a href="index7.html">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Glass Card -->
+  <main class="card lab-card">
+    <div class="lab-header">
+      <div class="avatar-ring">
+        <img src="PLAVE.jpg" alt="Profile picture">
+      </div>
+      <div>
+        <span class="badge">Labwork 1</span>
+        <h1>Practical Work Showcase</h1>
+      </div>
+    </div>
+
+    <!-- 3-Column Responsive Grid for Practical Work -->
+    <div class="lab-grid">
+      <article class="lab-item">
+        <div class="lab-thumb">
+          <img src="firstwebpage.png" alt="My First Web Page of Practical Work">
+        </div>
+        <p class="lab-caption">My First Webpage</p>
+      </article>
+
+      <article class="lab-item">
+        <div class="lab-thumb">
+          <img src="profile.png" alt="My Profile Page Of Practical Work">
+        </div>
+        <p class="lab-caption">My Profile Page</p>
+      </article>
+
+      <article class="lab-item">
+        <div class="lab-thumb">
+          <img src="cards.png" alt="My Responsive Cards Of Practical Work">
+        </div>
+        <p class="lab-caption">My Cards Page</p>
+      </article>
+    </div>
+
+    <div class="cta-wrap">
+      <a id="link" class="testbtn" href="https://dokjaszaynes-max.github.io/workpractical/my_first_page.html" target="_blank" rel="noopener noreferrer">
+        ✨ Visit My Labwork!
+      </a>
+    </div>
+  </main>
+  
+  <!-- Lightbox Pop-up for Pictures -->
+<div id="lightbox" class="lightbox" aria-hidden="true">
+  <button id="lightbox-close" class="lightbox-close" aria-label="Close">×</button>
+  <img id="lightbox-img" src="" alt="Enlarged preview">
+  <p id="lightbox-caption" class="lightbox-caption"></p>
+</div>
+
+  <script>
+  const datetimeEl = document.getElementById("datetime");
+
+  function updateDateTime() {
+    if (!datetimeEl) return;
+    const now = new Date();
+    datetimeEl.textContent = now.toLocaleString(undefined, {
+      dateStyle: "medium",
+      timeStyle: "medium"
+    });
+  }
+
+  updateDateTime();
+  setInterval(updateDateTime, 1000);
+
+  // Lightbox (Click/Tap picture to pop up)
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxClose = document.getElementById("lightbox-close");
+  const labImages = document.querySelectorAll(".lab-thumb img");
+
+  labImages.forEach((img) => {
+    img.addEventListener("click", () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = img.alt;
+      lightbox.classList.add("show");
+      lightbox.setAttribute("aria-hidden", "false");
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove("show");
+    lightbox.setAttribute("aria-hidden", "true");
+  }
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+  }
+
+  if (lightbox) {
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeLightbox();
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery</title>
+  <link rel="stylesheet" href="style6.css">
+  <link rel="icon" type="image/jpeg" href="Wanderer _0.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Background Shapes -->
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+  <div class="bg-shape shape-3"></div>
+
+  <!-- Live Date & Time Pill -->
+  <div id="datetime"></div>
+
+  <!-- Frosted Glass Navigation Bar -->
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li><a href="index2.html">Home</a></li>
+      <li><a href="index.html">Back</a></li>
+      <li><a href="index3.html">About Me</a></li>
+
+      <!-- Games Dropdown (does NOT open a page when clicked) -->
+      <li class="dropdown">
+        <button type="button" class="dropbtn">Games ▾</button>
+        <ul class="dropdown-menu">
+          <li><a href="index4.html">Game 1: Tangkap Buah</a></li>
+          <li><a href="game2.html">Game 2: Space Flappy</a></li>
+        </ul>
+      </li>
+
+      <!-- Labwork Dropdown (does NOT open a page when clicked) -->
+      <li class="dropdown">
+        <button type="button" class="dropbtn">Labwork ▾</button>
+        <ul class="dropdown-menu">
+          <li><a href="index5.html">Lab 1</a></li>
+        </ul>
+      </li>
+
+      <li><a href="index6.html">Contact</a></li>
+      <li><a href="index7.html">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Glass Card -->
+  <main class="card gallery-card">
+    <span class="badge">Photo Collection</span>
+    <h1>My Gallery</h1>
+    <p class="subtitle">Pick a category link below to view the photos.</p>
+
+    <!-- Category Filter Links -->
+    <div class="filter-links" role="tablist" aria-label="Gallery categories">
+      <a href="#all" class="filter-link active" data-filter="all">All</a>
+      <a href="#cat" class="filter-link" data-filter="cat">Cats</a>
+      <a href="#character" class="filter-link" data-filter="character">Characters</a>
+    </div>
+
+    <!-- Filtered Gallery Grid -->
+    <div class="gallery-grid" id="gallery-grid">
+      <article class="gallery-item" data-category="cat">
+        <div class="gallery-thumb">
+          <img src="https://i.pinimg.com/736x/c1/f5/93/c1f593e52c8a00056ef225fd2b267f53.jpg" alt="Kitty">
+        </div>
+        <p class="gallery-caption">Kitty</p>
+      </article>
+
+      <article class="gallery-item" data-category="cat">
+        <div class="gallery-thumb">
+          <img src="https://i.pinimg.com/1200x/96/68/25/966825cfbb44d3abc52e519eba0060c8.jpg" alt="Shocked Cat">
+        </div>
+        <p class="gallery-caption">Shocked Cat</p>
+      </article>
+
+      <article class="gallery-item" data-category="cat">
+        <div class="gallery-thumb">
+          <img src="cat.jpg" alt="Cat">
+        </div>
+        <p class="gallery-caption">Cat</p>
+      </article>
+
+      <article class="gallery-item" data-category="character">
+        <div class="gallery-thumb">
+          <img src="PLAVE.jpg" alt="PLAVE">
+        </div>
+        <p class="gallery-caption">PLAVE</p>
+      </article>
+
+      <article class="gallery-item" data-category="character">
+        <div class="gallery-thumb">
+          <img src="Wanderer _0.jpg" alt="Wanderer">
+        </div>
+        <p class="gallery-caption">Wanderer</p>
+      </article>
+    </div>
+  </main>
+
+  <!-- Lightbox Pop-up for Pictures -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">×</button>
+    <img id="lightbox-img" src="" alt="Enlarged preview">
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
+  <script>
+    // Live Date & Time
+    const datetimeEl = document.getElementById("datetime");
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      const now = new Date();
+      datetimeEl.textContent = now.toLocaleString(undefined, {
+        dateStyle: "medium",
+        timeStyle: "medium"
+      });
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    // Category Filter Links (Cat / Character / All)
+    const filterLinks = document.querySelectorAll(".filter-link");
+    const galleryItems = document.querySelectorAll(".gallery-item");
+
+    function applyFilter(category) {
+      filterLinks.forEach((link) => {
+        link.classList.toggle("active", link.dataset.filter === category);
+      });
+
+      galleryItems.forEach((item) => {
+        const matches = category === "all" || item.dataset.category === category;
+        item.classList.toggle("hidden-item", !matches);
+      });
+    }
+
+    filterLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        const category = link.dataset.filter;
+        history.replaceState(null, "", "#" + category);
+        applyFilter(category);
+      });
+    });
+
+    // Support direct links like index7.html#cat or index7.html#character
+    const initialHash = window.location.hash.replace("#", "");
+    if (["all", "cat", "character"].includes(initialHash)) {
+      applyFilter(initialHash);
+    }
+
+    // Lightbox Pop-up on Click/Tap
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxClose = document.getElementById("lightbox-close");
+    const galleryImages = document.querySelectorAll(".gallery-thumb img");
+
+    galleryImages.forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = img.alt;
+        lightbox.classList.add("show");
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("show");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", closeLightbox);
+    }
+
+    if (lightbox) {
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) {
+          closeLightbox();
+        }
+      });
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>

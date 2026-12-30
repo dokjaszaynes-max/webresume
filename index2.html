@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First Page</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="jpg" href="Wanderer _0.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+  <div class="bg-shape shape-3"></div>
+
+  <div id="datetime"></div>
+
+  <main class="card">
+    <div class="avatar-ring">
+      <img src="cat.jpg" alt="Profile picture">
+    </div>
+
+    <h1>Hi! Welcome To My Website!</h1>
+    <p id="greeting" class="subtitle">Check out my work and links below.</p>
+
+    <div class="btn-group">
+      <a id="link" class="testbtn" href="index.html">✨ Visit My Resume</a>
+
+    </div>
+  </main>
+  
+<div id="popup-overlay" class="popup-overlay">
+  <div class="popup-box">
+    <div class="popup-icon">✨</div>
+    <h2>Yay! Opening My Resume~</h2>
+    <p>Thanks for checking out my page! Ready to head over?</p>
+    <div class="popup-actions">
+      <a href="index.html" class="testbtn">Go Now</a>
+    </div>
+  </div>
+</div>
+
+  <script>
+    const datetimeEl = document.getElementById("datetime");
+    const greetingEl = document.getElementById("greeting");
+
+    function updateDateTime() {
+      const now = new Date();
+      datetimeEl.textContent = now.toLocaleString(undefined, {
+        dateStyle: "medium",
+        timeStyle: "medium"
+      });
+    }
+
+
+    function setGreeting() {
+      const hour = new Date().getHours();
+      if (hour < 12) {
+        greetingEl.textContent = "Good morning! ☀️ Ready to explore my profile?";
+      } else if (hour < 18) {
+        greetingEl.textContent = "Good afternoon! 🌤️ Thanks for stopping by.";
+      } else {
+        greetingEl.textContent = "Good evening! 🌙 Make yourself at home.";
+      }
+    }
+
+    updateDateTime();
+    setGreeting();
+    setInterval(updateDateTime, 1000);
+
+    const link = document.getElementById("link");
+const popupOverlay = document.getElementById("popup-overlay");
+const closePopupBtn = document.getElementById("close-popup");
+
+// Stop the link from jumping right away, show the pop-up instead
+link.addEventListener("click", (event) => {
+  event.preventDefault();
+  popupOverlay.classList.add("show");
+});
+
+popupOverlay.addEventListener("click", (event) => {
+  if (event.target === popupOverlay) {
+    popupOverlay.classList.remove("show");
+  }
+});
+  </script>
+</body>
+</html>
